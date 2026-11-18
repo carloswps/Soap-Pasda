@@ -1,0 +1,11 @@
+@Soap_pasda_HostAddress = http://localhost:5051
+
+GET {{Soap_pasda_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Soap_pasda_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "UzwxEPOq2T8=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\carloswps\\RiderProjects\\Soap-pasda\\Soap-pasda\\Soap-pasda.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\carloswps\\.nuget\\packages\\microsoft.aspnetcore.openapi\\11.0.0\\microsoft.aspnetcore.openapi.11.0.0.nupkg.sha512",
+    "C:\\Users\\carloswps\\.nuget\\packages\\microsoft.openapi\\3.11.0\\microsoft.openapi.3.11.0.nupkg.sha512"
+  ],
+  "logs": []
+}
