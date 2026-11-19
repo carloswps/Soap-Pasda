@@ -1,26 +1,15 @@
-﻿using System.Net.Http.Headers;
-using System.Text;
-using Microsoft.Extensions.Options;
-using Soap_pasda.Configurations;
+﻿using System.Text;
+using Soap_pasda.Soap;
 
 namespace Soap_pasda.Client;
 
-public class SoapClient
+public class SoapClient : ISoapClient
 {
     private readonly HttpClient _httpClient;
 
-    public SoapClient(HttpClient httpClient, IOptions<SoapSettings> options)
+    public SoapClient(HttpClient httpClient)
     {
         _httpClient = httpClient;
-
-        var settings = options.Value;
-
-        var credentials = $"{settings.Username}:{settings.Password}";
-
-        var encodedCredentials = Convert.ToBase64String(Encoding.UTF8.GetBytes(credentials));
-
-        _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
-            "Basic", encodedCredentials);
     }
 
     public async Task<string> SendAsync(string soapEnvelope, CancellationToken cancellationToken = default)

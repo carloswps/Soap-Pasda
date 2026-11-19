@@ -1,47 +1,40 @@
 ﻿using Soap_pasda.Client;
 using Soap_pasda.Models;
 using Soap_pasda.Parsers;
+using Soap_pasda.Soap;
 
 namespace Soap_pasda.Service;
 
 public class FeriadoService
 {
-    private readonly FeriadoParser _feriadoParser;
-    private readonly SoapClient _soapClient;
-    private readonly SoapResponseParser _soapResponseParser;
+    private readonly FeriadoEnvelopeBuilder _envelopeBuilder;
+    private readonly IXmlParser<Feriado> _feriadoParser;
+    private readonly ISoapPayloadExtractor _payloadExtractor;
+    private readonly ISoapClient _soapClient;
 
-    public FeriadoService(SoapClient soapClient, SoapResponseParser soapResponseParser, FeriadoParser feriadoParser)
+    public FeriadoService(
+        ISoapClient soapClient,
+        ISoapPayloadExtractor payloadExtractor,
+        IXmlParser<Feriado> feriadoParser,
+        FeriadoEnvelopeBuilder envelopeBuilder)
     {
         _soapClient = soapClient;
-        _soapResponseParser = soapResponseParser;
+        _payloadExtractor = payloadExtractor;
         _feriadoParser = feriadoParser;
+        _envelopeBuilder = envelopeBuilder;
     }
 
-    public async Task<List<Feriado>> GetFeriados(int ano, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<Feriado>> GetFeriados(
+        int ano,
+        CancellationToken cancellationToken = default)
     {
-        var soapEnvelope = $"""
-                            <?xml version="1.0" encoding="utf-8"?>
-                            <soapenv:Envelope
-                                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                                xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-                                xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
-                                xmlns:prot="http://www.protesto.com.br/cra/webservice/protesto.php">
+        var soapEnvelope = _envelopeBuilder.Build(ano);
 
-                                <soapenv:Header/>
+        var soapResponse = await _soapClient.SendAsync(
+            soapEnvelope, cancellationToken);
 
-                                <soapenv:Body>
-                                    <prot:Feriados soapenv:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">
-                                        <ano4 xsi:type="xsd:string">{ano}</ano4>
-                                    </prot:Feriados>
-                                </soapenv:Body>
+        var payload = _payloadExtractor.ExtractPayload(soapResponse);
 
-                            </soapenv:Envelope>
-                            """;
-
-
-        var soapResponse = await _soapClient.SendAsync(soapEnvelope, cancellationToken);
-
-        var payload = _soapResponseParser.ExtractPayload(soapResponse);
         return _feriadoParser.Parse(payload);
     }
 }

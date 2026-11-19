@@ -4,34 +4,29 @@ using Soap_pasda.Models;
 
 namespace Soap_pasda.Parsers;
 
-public class FeriadoParser
+public class FeriadoParser : IXmlParser<Feriado>
 {
-    public List<Feriado> Parse(string xml)
+    private const string ElementName = "feriado";
+    private const string DateFormat = "yyyy-MM-dd";
+
+    public IReadOnlyList<Feriado> Parse(string xml)
     {
         var document = XDocument.Parse(xml);
+        return document.Descendants(ElementName).Select(ParseElement).ToList();
+    }
 
-        return document
-            .Descendants("feriado")
-            .Select(element => new Feriado
-            {
-                Data = DateOnly.ParseExact(
-                    (string?)element.Attribute("data")
-                    ?? throw new InvalidOperationException(
-                        "Data do feriado não encontrada."
-                    ),
-                    "yyyy-MM-dd",
-                    CultureInfo.InvariantCulture
-                ),
+    private static Feriado ParseElement(XElement element)
+    {
+        return new Feriado
+        {
+            Data = DateOnly.ParseExact(
+                element.RequiredAttribute("data"),
+                DateFormat,
+                CultureInfo.InvariantCulture),
 
-                Mensagem = (string?)element.Attribute("mensagem")
-                           ?? throw new InvalidOperationException(
-                               "Mensagem do feriado não encontrada."
-                           ),
-
-                Comarca = (string?)element.Attribute("comarca"),
-
-                Tipo = (string?)element.Attribute("tipo")
-            })
-            .ToList();
+            Mensagem = element.RequiredAttribute("mensagem"),
+            Comarca = element.OptionalAttribute("comarca"),
+            Tipo = element.OptionalAttribute("tipo")
+        };
     }
 }
