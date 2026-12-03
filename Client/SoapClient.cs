@@ -1,5 +1,6 @@
-﻿using System.Text;
-using Soap_pasda.Soap;
+﻿using System.Net;
+using System.Text;
+using System.Xml.Linq;
 
 namespace Soap_pasda.Client;
 
@@ -12,18 +13,43 @@ public class SoapClient : ISoapClient
         _httpClient = httpClient;
     }
 
-    public async Task<string> SendAsync(string soapEnvelope, CancellationToken cancellationToken = default)
+    public async Task<string> SendAsync(string soapEnvelope, CancellationToken cancellationToken = default, string? soapAction = null)
     {
         using var content = new StringContent(
             soapEnvelope,
             Encoding.UTF8,
             "text/xml");
 
-        using var response = await _httpClient.PostAsync(
-            string.Empty, content, cancellationToken);
+        using var request = new HttpRequestMessage
+        {
+            Content = content
+        };
 
+        if (soapAction is not null)
+        {
+            request.Headers.TryAddWithoutValidation("SOAPACTION", $"\"{soapAction}\"");
+        }
+
+        using var response = await _httpClient.SendAsync(request, cancellationToken);
+        var body = await response.Content.ReadAsStringAsync(cancellationToken);
+
+        ThrowIfFault(body, response.StatusCode);
         response.EnsureSuccessStatusCode();
 
-        return await response.Content.ReadAsStringAsync(cancellationToken);
+        return body;
+    }
+
+    private static void ThrowIfFault(string body, HttpStatusCode statusCode)
+    {
+        if (string.IsNullOrWhiteSpace(body)) return;
+
+        XDocument doc;
+
+        try { doc = XDocument.Parse(body); } catch { return; }
+
+        var fault = doc.Descendants().FirstOrDefault(e => e.Name.LocalName == "faultCode")?.Value;
+        var msg = doc.Elements().FirstOrDefault(e => e.Name.LocalName == "faultstring")?.Value;
+
+        throw new SoapFaultException(fault, msg ?? $"SOAP Fault with status code {statusCode}");
     }
 }

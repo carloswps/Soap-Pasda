@@ -13,13 +13,20 @@
         "packagesPath": "C:\\Users\\carloswps\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\carloswps\\RiderProjects\\Soap-pasda\\Soap-pasda\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\carloswps\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\carloswps\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net11.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "http://nexus.prodam/repository/nuget-prodam/index.json": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {

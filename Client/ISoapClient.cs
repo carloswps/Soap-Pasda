@@ -2,5 +2,5 @@
 
 public interface ISoapClient
 {
-    Task<string> SendAsync(string soapEnvelope, CancellationToken cancellationToken = default);
+    Task<string> SendAsync(string soapEnvelope, CancellationToken cancellationToken = default, string? soapAction = null);
 }

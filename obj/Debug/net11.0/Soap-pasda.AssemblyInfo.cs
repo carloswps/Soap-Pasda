@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Soap-pasda")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0020f1c9857f4d2036b4c9d009e20ed192653d8d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("Soap-pasda")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Soap-pasda")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

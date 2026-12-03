@@ -15,6 +15,7 @@ public class FeriadoController : ControllerBase
     }
 
     [HttpGet("{ano}")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
     public async Task<IActionResult> Consult(int ano, CancellationToken cancellationToken)
     {
         var response = await _feriadoService.GetFeriados(
