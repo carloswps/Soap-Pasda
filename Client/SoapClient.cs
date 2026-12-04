@@ -22,6 +22,7 @@ public class SoapClient : ISoapClient
 
         using var request = new HttpRequestMessage
         {
+            Method = HttpMethod.Post,
             Content = content
         };
 
@@ -47,8 +48,11 @@ public class SoapClient : ISoapClient
 
         try { doc = XDocument.Parse(body); } catch { return; }
 
-        var fault = doc.Descendants().FirstOrDefault(e => e.Name.LocalName == "faultCode")?.Value;
-        var msg = doc.Elements().FirstOrDefault(e => e.Name.LocalName == "faultstring")?.Value;
+        var fault = doc.Descendants().FirstOrDefault(e => e.Name.LocalName == "faultcode")?.Value;
+
+        if (fault is null) return;
+
+        var msg = doc.Descendants().FirstOrDefault(e => e.Name.LocalName == "faultstring")?.Value;
 
         throw new SoapFaultException(fault, msg ?? $"SOAP Fault with status code {statusCode}");
     }

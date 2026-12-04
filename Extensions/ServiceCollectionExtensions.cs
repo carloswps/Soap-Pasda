@@ -36,6 +36,13 @@ public static class ServiceCollectionExtensions
         services.AddTransient<FeriadoEnvelopeBuilder>();
         services.AddTransient<FeriadoService>();
 
+        services.AddSingleton(TimeProvider.System);
+
+        services.AddTransient<RetiradaArquivoNomeBuilder>();
+        services.AddTransient<RetiradaCondicionalEnvelopeBuilder>();
+        services.AddTransient<RetiradaCondicionalParser>();
+        services.AddTransient<RetiradaCondicionalService>();
+
         return services;
     }
 }
