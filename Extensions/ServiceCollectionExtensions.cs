@@ -43,6 +43,11 @@ public static class ServiceCollectionExtensions
         services.AddTransient<RetiradaCondicionalParser>();
         services.AddTransient<RetiradaCondicionalService>();
 
+        services.AddTransient<RetornoArquivoNomeBuilder>();
+        services.AddTransient<RetornoEnvelopeBuilder>();
+        services.AddTransient<RetornoParser>();
+        services.AddTransient<RetornoService>();
+
         return services;
     }
 }
