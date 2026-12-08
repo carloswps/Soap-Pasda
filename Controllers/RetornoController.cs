@@ -1,12 +1,11 @@
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Soap_pasda.Models;
 using Soap_pasda.Service;
 
 namespace Soap_pasda.Controllers;
 
-[Route("api/[controller]")]
 [ApiController]
+[Route("api/[controller]")]
 public class RetornoController : ControllerBase
 {
     private readonly RetornoService _retornoService;
